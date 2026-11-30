@@ -20,7 +20,8 @@ trait TypeCollectorTrait
 
     protected function collectTypes(?AbstractType $type): void
     {
-        if (!$type instanceof AbstractType || array_key_exists($type->getName(), $this->types)) {
+        // Wrapping types have no name: null keys are deprecated since PHP 8.5
+        if (!$type instanceof AbstractType || array_key_exists((string) $type->getName(), $this->types)) {
             return;
         }
 

@@ -47,7 +47,8 @@ class ExecutionContext implements ExecutionContextInterface
      */
     public function getField(AbstractObjectType $type, string $fieldName): mixed
     {
-        $typeName = $type->getName();
+        // Types without name share the empty key: null offsets are deprecated since PHP 8.5
+        $typeName = (string) $type->getName();
 
         if (!array_key_exists($typeName, $this->typeFieldLookupTable)) {
             $this->typeFieldLookupTable[$typeName] = [];
