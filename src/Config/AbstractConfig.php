@@ -8,7 +8,6 @@
 
 namespace Youshido\GraphQL\Config;
 
-
 use Exception;
 use Youshido\GraphQL\Exception\ConfigurationException;
 use Youshido\GraphQL\Validator\ConfigValidator\ConfigValidator;
@@ -22,10 +21,6 @@ abstract class AbstractConfig
 {
     protected array $data;
 
-    protected mixed $contextObject;
-
-    protected bool $finalClass = false;
-
     protected bool $extraFieldsAllowed = false;
 
     /**
@@ -35,15 +30,12 @@ abstract class AbstractConfig
      *
      * @throws ConfigurationException
      */
-    public function __construct(array $configData, mixed $contextObject = null, bool $finalClass = false)
+    public function __construct(array $configData, protected mixed $contextObject = null, protected bool $finalClass = false)
     {
         if ($configData === []) {
             throw new ConfigurationException('Config for Type should be an array');
         }
-
-        $this->contextObject = $contextObject;
         $this->data = $configData;
-        $this->finalClass = $finalClass;
 
         $this->build();
     }
@@ -56,7 +48,7 @@ abstract class AbstractConfig
         $validator = ConfigValidator::getInstance();
 
         if (!$validator->validate($this->data, $this->getContextRules(), $this->extraFieldsAllowed)) {
-            throw new ConfigurationException('Config is not valid for ' . ($this->contextObject ? get_class($this->contextObject) : null) . "\n" . implode("\n", $validator->getErrorsArray(false)));
+            throw new ConfigurationException('Config is not valid for ' . ($this->contextObject ? $this->contextObject::class : null) . "\n" . implode("\n", $validator->getErrorsArray(false)));
         }
     }
 

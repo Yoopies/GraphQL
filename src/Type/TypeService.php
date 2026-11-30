@@ -8,7 +8,6 @@
 
 namespace Youshido\GraphQL\Type;
 
-
 use Exception;
 use Symfony\Component\PropertyAccess\PropertyAccess;
 use Youshido\GraphQL\Type\Enum\AbstractEnumType;
@@ -21,37 +20,37 @@ use Youshido\GraphQL\Type\Scalar\StringType;
 class TypeService
 {
 
-    final const TYPE_CALLABLE = 'callable';
+    final const string TYPE_CALLABLE = 'callable';
 
-    final const TYPE_GRAPHQL_TYPE = 'graphql_type';
+    final const string TYPE_GRAPHQL_TYPE = 'graphql_type';
 
-    final const TYPE_OBJECT_TYPE = 'object_type';
+    final const string TYPE_OBJECT_TYPE = 'object_type';
 
-    final const TYPE_ARRAY_OF_OBJECT_TYPES = 'array_of_object_types';
+    final const string TYPE_ARRAY_OF_OBJECT_TYPES = 'array_of_object_types';
 
-    final const TYPE_OBJECT_INPUT_TYPE = 'object_input_type';
+    final const string TYPE_OBJECT_INPUT_TYPE = 'object_input_type';
 
-    final const TYPE_LIST = 'list';
+    final const string TYPE_LIST = 'list';
 
-    final const TYPE_BOOLEAN = TypeMap::TYPE_BOOLEAN;
+    final const string TYPE_BOOLEAN = TypeMap::TYPE_BOOLEAN;
 
-    final const TYPE_STRING = TypeMap::TYPE_STRING;
+    final const string TYPE_STRING = TypeMap::TYPE_STRING;
 
-    final const TYPE_ARRAY = 'array';
+    final const string TYPE_ARRAY = 'array';
 
-    final const TYPE_ARRAY_OF_FIELDS_CONFIG = 'array_of_fields';
+    final const string TYPE_ARRAY_OF_FIELDS_CONFIG = 'array_of_fields';
 
-    final const TYPE_ARRAY_OF_INPUT_FIELDS = 'array_of_inputs';
+    final const string TYPE_ARRAY_OF_INPUT_FIELDS = 'array_of_inputs';
 
-    final const TYPE_ENUM_VALUES = 'array_of_values';
+    final const string TYPE_ENUM_VALUES = 'array_of_values';
 
-    final const TYPE_ARRAY_OF_INTERFACES = 'array_of_interfaces';
+    final const string TYPE_ARRAY_OF_INTERFACES = 'array_of_interfaces';
 
-    final const TYPE_ANY = 'any';
+    final const string TYPE_ANY = 'any';
 
-    final const TYPE_ANY_OBJECT = 'any_object';
+    final const string TYPE_ANY_OBJECT = 'any_object';
 
-    final const TYPE_ANY_INPUT = 'any_input';
+    final const string TYPE_ANY_INPUT = 'any_input';
 
     /**
      * @throws Exception

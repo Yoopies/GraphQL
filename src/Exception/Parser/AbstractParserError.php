@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Exception\Parser;
 
-
 use Exception;
 use Youshido\GraphQL\Exception\Interfaces\LocationableExceptionInterface;
 use Youshido\GraphQL\Parser\Location;
@@ -15,13 +14,9 @@ use Youshido\GraphQL\Parser\Location;
 abstract class AbstractParserError extends Exception implements LocationableExceptionInterface
 {
 
-    private readonly Location $location;
-
-    public function __construct($message, Location $location)
+    public function __construct($message, private readonly Location $location)
     {
         parent::__construct($message);
-
-        $this->location = $location;
     }
 
     public function getLocation()

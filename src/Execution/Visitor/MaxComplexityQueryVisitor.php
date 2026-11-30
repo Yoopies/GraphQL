@@ -17,11 +17,6 @@ use Youshido\GraphQL\Config\Field\FieldConfig;
 class MaxComplexityQueryVisitor extends AbstractQueryVisitor
 {
     /**
-     * @var ?int max score allowed before throwing an exception (causing processing to stop)
-     */
-    public ?int $maxScore;
-
-    /**
      * @var int default score for nodes without explicit cost functions
      */
     protected int $defaultScore = 1;
@@ -29,13 +24,11 @@ class MaxComplexityQueryVisitor extends AbstractQueryVisitor
     /**
      * MaxComplexityQueryVisitor constructor.
      *
-     * @param int|null $max max allowed complexity score
+     * @param int|null $maxScore max allowed complexity score
      */
-    public function __construct(?int $max)
+    public function __construct(public ?int $maxScore)
     {
         parent::__construct();
-
-        $this->maxScore = $max;
     }
 
     /**
@@ -49,7 +42,7 @@ class MaxComplexityQueryVisitor extends AbstractQueryVisitor
             $cost = $cost($args, $fieldConfig, $childScore);
         }
 
-        $cost = is_null($cost) ? $this->defaultScore : $cost;
+        $cost ??= $this->defaultScore;
         $this->memo += $cost;
 
         if ($this->maxScore !== null && $this->maxScore !== 0 && $this->memo > $this->maxScore) {

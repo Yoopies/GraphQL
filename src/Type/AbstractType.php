@@ -8,7 +8,7 @@
 
 namespace Youshido\GraphQL\Type;
 
-abstract class AbstractType implements TypeInterface
+abstract class AbstractType implements TypeInterface, \Stringable
 {
 
     protected $lastValidationError;

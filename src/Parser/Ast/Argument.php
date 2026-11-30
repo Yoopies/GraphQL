@@ -12,22 +12,15 @@ use Youshido\GraphQL\Parser\Location;
 
 class Argument extends AbstractAst implements ValueInterface
 {
-    private string $name;
-
-    /**
-     * TODO - Was ValueInterface - is there any reason for that?
-     */
-    private mixed $value;
-
     /**
      * @param string $name
      */
-    public function __construct($name, $value, Location $location)
+    public function __construct(private string $name, /**
+     * TODO - Was ValueInterface - is there any reason for that?
+     */
+    private mixed $value, Location $location)
     {
         parent::__construct($location);
-
-        $this->name = $name;
-        $this->value = $value;
     }
 
     public function getName(): string

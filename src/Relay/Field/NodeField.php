@@ -8,7 +8,6 @@
 
 namespace Youshido\GraphQL\Relay\Field;
 
-
 use Youshido\GraphQL\Config\Field\FieldConfig;
 use Youshido\GraphQL\Exception\ConfigurationException;
 use Youshido\GraphQL\Execution\ResolveInfo;
@@ -22,14 +21,11 @@ use Youshido\GraphQL\Type\Scalar\IdType;
 
 class NodeField extends AbstractField
 {
-    protected FetcherInterface $fetcher;
-
     protected NodeInterfaceType $type;
 
-    public function __construct(FetcherInterface $fetcher)
+    public function __construct(protected FetcherInterface $fetcher)
     {
-        $this->fetcher = $fetcher;
-        $this->type = (new NodeInterfaceType())->setFetcher($this->fetcher);
+        $this->type = new NodeInterfaceType()->setFetcher($this->fetcher);
 
         parent::__construct();
     }
@@ -63,7 +59,7 @@ class NodeField extends AbstractField
 
     public function resolve($value, array $args, ResolveInfo $info): mixed
     {
-        list($type, $id) = Node::fromGlobalId($args['id']);
+        [$type, $id] = Node::fromGlobalId($args['id']);
 
         return $this->fetcher->resolveNode($type, $id);
     }

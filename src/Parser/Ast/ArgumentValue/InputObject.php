@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Parser\Ast\ArgumentValue;
 
-
 use Youshido\GraphQL\Parser\Ast\AbstractAst;
 use Youshido\GraphQL\Parser\Ast\Interfaces\ValueInterface;
 use Youshido\GraphQL\Parser\Location;
@@ -15,13 +14,9 @@ use Youshido\GraphQL\Parser\Location;
 class InputObject extends AbstractAst implements ValueInterface
 {
 
-    protected array $object;
-
-    public function __construct(array $object, Location $location)
+    public function __construct(protected array $object, Location $location)
     {
         parent::__construct($location);
-
-        $this->object = $object;
     }
 
     public function getValue(): array

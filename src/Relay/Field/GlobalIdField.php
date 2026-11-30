@@ -8,7 +8,6 @@
 
 namespace Youshido\GraphQL\Relay\Field;
 
-
 use Youshido\GraphQL\Exception\ConfigurationException;
 use Youshido\GraphQL\Execution\ResolveInfo;
 use Youshido\GraphQL\Field\AbstractField;
@@ -19,23 +18,16 @@ use Youshido\GraphQL\Type\Scalar\IdType;
 class GlobalIdField extends AbstractField
 {
 
-    /** @var  string */
-    protected $typeName;
-
     /**
      * @param string $typeName
      * @throws ConfigurationException
      */
-    public function __construct($typeName)
+    public function __construct(protected $typeName)
     {
-        $this->typeName = $typeName;
-
         $config = [
             'type' => $this->getType(),
             'name' => $this->getName(),
-            'resolve' => function ($value, array $args, ResolveInfo $info): ?string {
-                return $this->resolve($value, $args, $info);
-            }
+            'resolve' => $this->resolve(...)
         ];
 
         parent::__construct($config);
