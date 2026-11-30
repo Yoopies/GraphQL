@@ -1,6 +1,7 @@
 # Upgrade guide — PHP 8.4 (v3.0.0)
 
 - **PHP**: `>=8.2` → `>=8.4`
+- **symfony/property-access**: `^6.4 || ^7.0` → `^6.4 || ^7.0 || ^8.0`
 
 No API change: projects still on PHP 8.2 or 8.3 must stay on v2.x.
 
