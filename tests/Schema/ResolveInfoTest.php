@@ -9,6 +9,7 @@
 namespace Youshido\Tests\Schema;
 
 use PHPUnit\Framework\TestCase;
+use Youshido\GraphQL\Execution\Container\Container;
 use Youshido\GraphQL\Execution\Context\ExecutionContext;
 use Youshido\GraphQL\Execution\ResolveInfo;
 use Youshido\GraphQL\Field\Field;
@@ -31,5 +32,22 @@ class ResolveInfoTest extends TestCase
         $this->assertEquals([$fieldAst], $info->getFieldASTList());
         $this->assertEquals($returnType, $info->getReturnType());
         $this->assertEquals($executionContext, $info->getExecutionContext());
+    }
+
+    public function testContainerFallsBackToExecutionContextUntilAScopedOneIsSet(): void
+    {
+        $contextContainer = new Container();
+        $executionContext = new ExecutionContext(new TestSchema());
+        $executionContext->setContainer($contextContainer);
+
+        $field = new Field(['name' => 'id', 'type' => new IntType()]);
+        $info  = new ResolveInfo($field, [], $executionContext);
+
+        $this->assertSame($contextContainer, $info->getContainer());
+
+        $scopedContainer = new Container();
+        $this->assertSame($info, $info->setContainer($scopedContainer));
+        $this->assertSame($scopedContainer, $info->getContainer());
+        $this->assertSame($contextContainer, $executionContext->getContainer());
     }
 }

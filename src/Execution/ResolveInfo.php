@@ -83,9 +83,26 @@ class ResolveInfo
         return $this->field->getType();
     }
 
+    /**
+     * Returns the container scoped to this resolution when one has been set,
+     * the execution context container otherwise.
+     */
     public function getContainer()
     {
-        return $this->executionContext->getContainer();
+        return $this->container ?? $this->executionContext->getContainer();
+    }
+
+    /**
+     * Sets a container dedicated to this resolution (e.g. a service locator
+     * restricted to the services declared by the resolver).
+     *
+     * @param mixed $container
+     */
+    public function setContainer($container): static
+    {
+        $this->container = $container;
+
+        return $this;
     }
 
 
