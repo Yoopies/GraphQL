@@ -7,18 +7,12 @@
 
 namespace Youshido\GraphQL\Parser\Ast\ArgumentValue;
 
-
 use Youshido\GraphQL\Parser\Ast\AbstractAst;
 use Youshido\GraphQL\Parser\Ast\Interfaces\ValueInterface;
 use Youshido\GraphQL\Parser\Location;
 
 class VariableReference extends AbstractAst implements ValueInterface
 {
-
-    /** @var  string */
-    private $name;
-
-    private readonly ?Variable $variable;
 
     /** @var  mixed */
     private $value;
@@ -27,12 +21,9 @@ class VariableReference extends AbstractAst implements ValueInterface
      * @param string $name
      * @param Variable|null $variable
      */
-    public function __construct($name, Location $location, ?Variable $variable = null)
+    public function __construct(private $name, Location $location, private readonly ?Variable $variable = null)
     {
         parent::__construct($location);
-
-        $this->name = $name;
-        $this->variable = $variable;
     }
 
     public function getVariable(): ?Variable

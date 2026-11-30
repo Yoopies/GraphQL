@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Type\Enum;
 
-
 use Youshido\GraphQL\Config\Object\EnumTypeConfig;
 use Youshido\GraphQL\Config\Traits\ConfigAwareTrait;
 use Youshido\GraphQL\Exception\ConfigurationException;
@@ -63,9 +62,7 @@ abstract class AbstractEnumType extends AbstractType
 
     public function getValidationError($value = null): ?string
     {
-        $allowedValues = array_map(static function (array $value): string {
-            return sprintf('%s (%s)', $value['name'], $value['value']);
-        }, $this->getConfig()->get('values'));
+        $allowedValues = array_map(static fn (array $value): string => sprintf('%s (%s)', $value['name'], $value['value']), $this->getConfig()->get('values'));
         return sprintf('Value must be one of the allowed ones: %s', implode(', ', $allowedValues));
     }
 

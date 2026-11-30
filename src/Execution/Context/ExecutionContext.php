@@ -23,8 +23,6 @@ class ExecutionContext implements ExecutionContextInterface
 {
     use ErrorContainerTrait;
 
-    private AbstractSchema $schema;
-
     private ?Request $request = null;
 
     private ?ContainerInterface $container = null;
@@ -34,9 +32,8 @@ class ExecutionContext implements ExecutionContextInterface
     /**
      * ExecutionContext constructor.
      */
-    public function __construct(AbstractSchema $schema)
+    public function __construct(private AbstractSchema $schema)
     {
-        $this->schema = $schema;
         $this->validateSchema();
 
         $this->introduceIntrospectionFields();
@@ -64,7 +61,7 @@ class ExecutionContext implements ExecutionContextInterface
     protected function validateSchema(): void
     {
         try {
-            (new SchemaValidator())->validate($this->schema);
+            new SchemaValidator()->validate($this->schema);
         } catch (Exception $exception) {
             $this->addError($exception);
         }

@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Exception;
 
-
 use Exception;
 use Youshido\GraphQL\Exception\Interfaces\LocationableExceptionInterface;
 use Youshido\GraphQL\Parser\Location;
@@ -15,15 +14,10 @@ use Youshido\GraphQL\Parser\Location;
 class ResolveException extends Exception implements LocationableExceptionInterface
 {
 
-    private readonly ?Location $location;
-
-    public function __construct($message, ?Location $location = null)
+    public function __construct($message, private readonly ?Location $location = null)
     {
         parent::__construct($message);
-
-        $this->location = $location;
     }
-
 
     /**
      * @return Location|null

@@ -8,7 +8,6 @@
 
 namespace Youshido\GraphQL\Validator\ConfigValidator\Rules;
 
-
 use Youshido\GraphQL\Exception\ConfigurationException;
 use Youshido\GraphQL\Field\FieldInterface;
 use Youshido\GraphQL\Field\InputFieldInterface;
@@ -19,11 +18,8 @@ use Youshido\GraphQL\Validator\ConfigValidator\ConfigValidator;
 
 class TypeValidationRule implements ValidationRuleInterface
 {
-    private readonly ConfigValidator $configValidator;
-
-    public function __construct(ConfigValidator $validator)
+    public function __construct(private readonly ConfigValidator $configValidator)
     {
-        $this->configValidator = $validator;
     }
 
     /**
@@ -60,14 +56,7 @@ class TypeValidationRule implements ValidationRuleInterface
         if (!is_array($data) || $data === []) {
             return false;
         }
-
-        foreach ($data as $item) {
-            if (!TypeService::isObjectType($item)) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($data, fn ($item) => TypeService::isObjectType($item));
     }
 
     private function isEnumValues($data): bool
@@ -94,14 +83,7 @@ class TypeValidationRule implements ValidationRuleInterface
         if (!is_array($data)) {
             return false;
         }
-
-        foreach ($data as $item) {
-            if (!TypeService::isInterface($item)) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($data, fn ($item) => TypeService::isInterface($item));
     }
 
     private function isArrayOfFields($data): bool
@@ -109,14 +91,7 @@ class TypeValidationRule implements ValidationRuleInterface
         if (!is_array($data) || $data === []) {
             return false;
         }
-
-        foreach ($data as $name => $item) {
-            if (!$this->isField($item, $name)) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($data, fn ($item, $name) => $this->isField($item, $name));
     }
 
     private function isField($data, $name = null): bool
@@ -148,14 +123,7 @@ class TypeValidationRule implements ValidationRuleInterface
         if (!is_array($data)) {
             return false;
         }
-
-        foreach ($data as $item) {
-            if (!$this->isInputField($item)) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all($data, fn ($item) => $this->isInputField($item));
     }
 
     private function isInputField($data): bool

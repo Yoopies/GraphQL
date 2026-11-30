@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Relay\Connection;
 
-
 use Youshido\GraphQL\Exception\ConfigurationException;
 use Youshido\GraphQL\Relay\Type\PageInfoType;
 use Youshido\GraphQL\Type\AbstractType;
@@ -59,7 +58,7 @@ class Connection
                 'node' => [
                     'type' => $type,
                     'description' => 'The item at the end of the edge',
-                    'resolve' => [__CLASS__, 'getNode'],
+                    'resolve' => self::getNode(...),
                 ],
                 'cursor' => [
                     'type' => TypeMap::TYPE_STRING,
@@ -90,17 +89,17 @@ class Connection
                 'totalCount' => [
                     'type' => new NonNullType(new IntType()),
                     'description' => 'How many nodes.',
-                    'resolve' => [__CLASS__, 'getTotalCount'],
+                    'resolve' => self::getTotalCount(...),
                 ],
                 'pageInfo' => [
                     'type' => new NonNullType(new PageInfoType()),
                     'description' => 'Information to aid in pagination.',
-                    'resolve' => [__CLASS__, 'getPageInfo'],
+                    'resolve' => self::getPageInfo(...),
                 ],
                 'edges' => [
                     'type' => new ListType(self::edgeDefinition($type, $name, $config)),
                     'description' => 'A list of edges.',
-                    'resolve' => [__CLASS__, 'getEdges'],
+                    'resolve' => self::getEdges(...),
                 ]
             ], $connectionFields)
         ]);

@@ -15,22 +15,10 @@ use Youshido\GraphQL\Parser\Location;
 class Variable extends AbstractAst implements ValueInterface
 {
 
-    /** @var  string */
-    private $name;
-
     /** @var  mixed */
     private $value;
 
-    /** @var string */
-    private $type;
-
-    private bool $nullable = false;
-
-    private bool $isArray = false;
-
     private bool $used = false;
-
-    private bool $arrayElementNullable = true;
 
     private bool $hasDefaultValue = false;
 
@@ -44,15 +32,9 @@ class Variable extends AbstractAst implements ValueInterface
      * @param bool $isArray
      * @param bool $arrayElementNullable
      */
-    public function __construct($name, $type, $nullable, $isArray, Location $location, $arrayElementNullable = true)
+    public function __construct(private $name, private $type, private bool $nullable, private bool $isArray, Location $location, private bool $arrayElementNullable = true)
     {
         parent::__construct($location);
-
-        $this->name = $name;
-        $this->type = $type;
-        $this->isArray = $isArray;
-        $this->nullable = $nullable;
-        $this->arrayElementNullable = $arrayElementNullable;
     }
 
     /**
