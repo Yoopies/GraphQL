@@ -24,6 +24,11 @@ class IntType extends AbstractScalarType
         } elseif (is_int($value)) {
             return $value;
         } else {
+            // Casting such a float to int is undefined, and raises a warning since PHP 8.5
+            if (is_float($value) && (!is_finite($value) || $value < (float) PHP_INT_MIN || $value >= (float) PHP_INT_MAX)) {
+                return null;
+            }
+
             $value = (int)$value;
 
             return $value !== 0 ? $value : null;
