@@ -29,8 +29,8 @@ class Container implements ContainerInterface
     public function get($id)
     {
         $this->assertIdentifierSet($id);
-        if (isset($this->services['id'])) {
-            return $this->services['id']($this);
+        if (isset($this->services[$id])) {
+            return $this->services[$id]($this);
         }
 
         return $this->values[$id];
