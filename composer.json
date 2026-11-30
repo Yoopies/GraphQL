@@ -17,7 +17,7 @@
     }
   ],
   "require": {
-    "php": ">=8.2",
+    "php": ">=8.4",
     "ext-mbstring": "*",
     "symfony/property-access": "^6.4 || ^7.0"
   },
