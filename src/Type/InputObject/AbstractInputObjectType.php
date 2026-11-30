@@ -8,9 +8,7 @@
 
 namespace Youshido\GraphQL\Type\InputObject;
 
-
 use Exception;
-use Youshido\GraphQL\Config\AbstractConfig;
 use Youshido\GraphQL\Config\Object\InputObjectTypeConfig;
 use Youshido\GraphQL\Exception\ConfigurationException;
 use Youshido\GraphQL\Field\InputFieldInterface;
@@ -73,9 +71,7 @@ abstract class AbstractInputObjectType extends AbstractType
         }
 
         $typeConfig = $this->getConfig();
-        $requiredFields = array_filter($typeConfig->getFields(), static function (InputFieldInterface $field): bool {
-            return $field->getType()->getKind() == TypeMap::KIND_NON_NULL;
-        });
+        $requiredFields = array_filter($typeConfig->getFields(), static fn (InputFieldInterface $field): bool => $field->getType()->getKind() == TypeMap::KIND_NON_NULL);
 
         foreach ($value as $valueKey => $valueItem) {
             if (!$typeConfig->hasField($valueKey)) {

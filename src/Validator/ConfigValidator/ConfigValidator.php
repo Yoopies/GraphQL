@@ -8,7 +8,6 @@
 
 namespace Youshido\GraphQL\Validator\ConfigValidator;
 
-
 use Youshido\GraphQL\Config\AbstractConfig;
 use Youshido\GraphQL\Exception\ConfigurationException;
 use Youshido\GraphQL\Exception\ValidationException;
@@ -53,7 +52,7 @@ class ConfigValidator implements ConfigValidatorInterface
     public function assertValidConfig(AbstractConfig $config): void
     {
         if (!$this->isValidConfig($config)) {
-            throw new ConfigurationException('Config is not valid for ' . ($config->getContextObject() ? get_class($config->getContextObject()) : null) . "\n" . implode("\n", $this->getErrorsArray(false)));
+            throw new ConfigurationException('Config is not valid for ' . ($config->getContextObject() ? $config->getContextObject()::class : null) . "\n" . implode("\n", $this->getErrorsArray(false)));
         }
     }
 
@@ -75,7 +74,6 @@ class ConfigValidator implements ConfigValidatorInterface
 
         return $rules;
     }
-
 
     public function validate($data, $rules = [], $extraFieldsAllowed = null): bool
     {
@@ -143,7 +141,6 @@ class ConfigValidator implements ConfigValidatorInterface
     {
         return !$this->hasErrors();
     }
-
 
     public function isExtraFieldsAllowed(): bool
     {

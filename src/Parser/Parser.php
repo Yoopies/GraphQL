@@ -8,7 +8,6 @@
 
 namespace Youshido\GraphQL\Parser;
 
-
 use Youshido\GraphQL\Exception\Parser\SyntaxErrorException;
 use Youshido\GraphQL\Parser\Ast\Argument;
 use Youshido\GraphQL\Parser\Ast\ArgumentValue\InputList;
@@ -451,26 +450,13 @@ class Parser extends Tokenizer
      */
     protected function parseListValue()
     {
-        switch ($this->lookAhead->getType()) {
-            case Token::TYPE_NUMBER:
-            case Token::TYPE_STRING:
-            case Token::TYPE_TRUE:
-            case Token::TYPE_FALSE:
-            case Token::TYPE_NULL:
-            case Token::TYPE_IDENTIFIER:
-                return $this->expect($this->lookAhead->getType())->getData();
-
-            case Token::TYPE_VARIABLE:
-                return $this->parseVariableReference();
-
-            case Token::TYPE_LBRACE:
-                return $this->parseObject();
-
-            case Token::TYPE_LSQUARE_BRACE:
-                return $this->parseList(false);
-        }
-
-        throw new SyntaxErrorException("Can't parse argument", $this->getLocation());
+        return match ($this->lookAhead->getType()) {
+            Token::TYPE_NUMBER, Token::TYPE_STRING, Token::TYPE_TRUE, Token::TYPE_FALSE, Token::TYPE_NULL, Token::TYPE_IDENTIFIER => $this->expect($this->lookAhead->getType())->getData(),
+            Token::TYPE_VARIABLE => $this->parseVariableReference(),
+            Token::TYPE_LBRACE => $this->parseObject(),
+            Token::TYPE_LSQUARE_BRACE => $this->parseList(false),
+            default => throw new SyntaxErrorException("Can't parse argument", $this->getLocation()),
+        };
     }
 
     /**

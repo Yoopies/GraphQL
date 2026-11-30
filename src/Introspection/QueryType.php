@@ -98,10 +98,9 @@ class QueryType extends AbstractObjectType
         }
 
         /** @var AbstractObjectType $value */
-        return array_filter($value->getConfig()->getFields(), static function ($field) use ($args): bool {
+        return array_filter($value->getConfig()->getFields(), 
             /** @var $field Field */
-            return !in_array($field->getName(), ['__type', '__schema']) && !(!$args['includeDeprecated'] && $field->isDeprecated());
-        });
+            static fn ($field): bool => !in_array($field->getName(), ['__type', '__schema']) && !(!$args['includeDeprecated'] && $field->isDeprecated()));
     }
 
     public function resolveInterfaces($value): array
@@ -183,9 +182,7 @@ class QueryType extends AbstractObjectType
                     ]
                 ],
                 'type' => new ListType(new NonNullType(new EnumValueType())),
-                'resolve' => function ($value, array $args): ?array {
-                    return $this->resolveEnumValues($value, $args);
-                }
+                'resolve' => $this->resolveEnumValues(...)
             ]))
             ->addField(new Field([
                 'name' => 'fields',
@@ -196,9 +193,7 @@ class QueryType extends AbstractObjectType
                     ]
                 ],
                 'type' => new ListType(new NonNullType(new FieldType())),
-                'resolve' => function ($value, $args): ?array {
-                    return $this->resolveFields($value, $args);
-                }
+                'resolve' => $this->resolveFields(...)
             ]))
             ->addField(new Field([
                 'name' => 'interfaces',
@@ -207,9 +202,7 @@ class QueryType extends AbstractObjectType
             ]))
             ->addField('possibleTypes', [
                 'type' => new ListType(new NonNullType(new QueryType())),
-                'resolve' => function ($value, $args, ResolveInfo $info): ?array {
-                    return $this->resolvePossibleTypes($value, $args, $info);
-                }
+                'resolve' => $this->resolvePossibleTypes(...)
             ]);
     }
 }

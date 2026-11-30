@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Parser\Ast;
 
-
 use Youshido\GraphQL\Parser\Ast\Interfaces\FieldInterface;
 use Youshido\GraphQL\Parser\Location;
 
@@ -16,20 +15,13 @@ class Field extends AbstractAst implements FieldInterface
     use AstArgumentsTrait;
     use AstDirectivesTrait;
 
-    private ?string $name;
-
-    private ?string $alias;
-
     /**
      * @param string $name
      * @param string $alias
      */
-    public function __construct($name, $alias, array $arguments, array $directives, Location $location)
+    public function __construct(private ?string $name, private ?string $alias, array $arguments, array $directives, Location $location)
     {
         parent::__construct($location);
-
-        $this->name = $name;
-        $this->alias = $alias;
         $this->setArguments($arguments);
         $this->setDirectives($directives);
     }

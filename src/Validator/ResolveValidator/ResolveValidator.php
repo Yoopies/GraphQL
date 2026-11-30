@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Validator\ResolveValidator;
 
-
 use Youshido\GraphQL\Exception\ResolveException;
 use Youshido\GraphQL\Execution\Context\ExecutionContext;
 use Youshido\GraphQL\Execution\Request;
@@ -24,15 +23,11 @@ use Youshido\GraphQL\Type\Union\AbstractUnionType;
 class ResolveValidator implements ResolveValidatorInterface
 {
 
-    private readonly ExecutionContext $executionContext;
-
-
     /**
      * ResolveValidator constructor.
      */
-    public function __construct(ExecutionContext $executionContext)
+    public function __construct(private readonly ExecutionContext $executionContext)
     {
-        $this->executionContext = $executionContext;
     }
 
     /**
@@ -55,9 +50,7 @@ class ResolveValidator implements ResolveValidatorInterface
      */
     public function assertValidArguments(FieldInterface $field, AstFieldInterface $query, Request $request): void
     {
-        $requiredArguments = array_filter($field->getArguments(), static function (InputField $argument): bool {
-            return $argument->getType()->getKind() === TypeMap::KIND_NON_NULL;
-        });
+        $requiredArguments = array_filter($field->getArguments(), static fn (InputField $argument): bool => $argument->getType()->getKind() === TypeMap::KIND_NON_NULL);
 
         foreach ($query->getArguments() as $astArgument) {
             if (!$field->hasArgument($astArgument->getName())) {

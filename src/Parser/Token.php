@@ -10,77 +10,71 @@ namespace Youshido\GraphQL\Parser;
 class Token
 {
 
-    final const TYPE_END = 'end';
+    final const string TYPE_END = 'end';
 
-    final const TYPE_IDENTIFIER = 'identifier';
+    final const string TYPE_IDENTIFIER = 'identifier';
 
-    final const TYPE_NUMBER = 'number';
+    final const string TYPE_NUMBER = 'number';
 
-    final const TYPE_STRING = 'string';
+    final const string TYPE_STRING = 'string';
 
-    final const TYPE_ON = 'on';
+    final const string TYPE_ON = 'on';
 
-    final const TYPE_QUERY = 'query';
+    final const string TYPE_QUERY = 'query';
 
-    final const TYPE_MUTATION = 'mutation';
+    final const string TYPE_MUTATION = 'mutation';
 
-    final const TYPE_FRAGMENT = 'fragment';
+    final const string TYPE_FRAGMENT = 'fragment';
 
-    final const TYPE_FRAGMENT_REFERENCE = '...';
+    final const string TYPE_FRAGMENT_REFERENCE = '...';
 
-    final const TYPE_TYPED_FRAGMENT = 'typed fragment';
+    final const string TYPE_TYPED_FRAGMENT = 'typed fragment';
 
-    final const TYPE_LBRACE = '{';
+    final const string TYPE_LBRACE = '{';
 
-    final const TYPE_RBRACE = '}';
+    final const string TYPE_RBRACE = '}';
 
-    final const TYPE_LPAREN = '(';
+    final const string TYPE_LPAREN = '(';
 
-    final const TYPE_RPAREN = ')';
+    final const string TYPE_RPAREN = ')';
 
-    final const TYPE_LSQUARE_BRACE = '[';
+    final const string TYPE_LSQUARE_BRACE = '[';
 
-    final const TYPE_RSQUARE_BRACE = ']';
+    final const string TYPE_RSQUARE_BRACE = ']';
 
-    final const TYPE_COLON = ':';
+    final const string TYPE_COLON = ':';
 
-    final const TYPE_COMMA = ',';
+    final const string TYPE_COMMA = ',';
 
-    final const TYPE_VARIABLE = '$';
+    final const string TYPE_VARIABLE = '$';
 
-    final const TYPE_POINT = '.';
+    final const string TYPE_POINT = '.';
 
-    final const TYPE_REQUIRED = '!';
+    final const string TYPE_REQUIRED = '!';
 
-    final const TYPE_EQUAL = '=';
+    final const string TYPE_EQUAL = '=';
 
-    final const TYPE_AT = '@';
+    final const string TYPE_AT = '@';
 
-    final const TYPE_NULL = 'null';
+    final const string TYPE_NULL = 'null';
 
-    final const TYPE_TRUE = 'true';
+    final const string TYPE_TRUE = 'true';
 
-    final const TYPE_FALSE = 'false';
-
+    final const string TYPE_FALSE = 'false';
 
     /** @var mixed */
     private $data;
 
-    /** @var  string */
-    private $type;
-
-    /** @var integer */
-    private $line;
-
     /** @var integer */
     private $column;
 
-    public function __construct($type, $line, $column, $data = null)
+    /**
+     * @param string $type
+     * @param int $line
+     */
+    public function __construct(private $type, private $line, $column, $data = null)
     {
-        $this->type = $type;
         $this->data = $data;
-
-        $this->line = $line;
         $this->column = $column;
 
         if ($data) {

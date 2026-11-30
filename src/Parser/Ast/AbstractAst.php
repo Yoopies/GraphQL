@@ -7,18 +7,14 @@
 
 namespace Youshido\GraphQL\Parser\Ast;
 
-
 use Youshido\GraphQL\Parser\Ast\Interfaces\LocatableInterface;
 use Youshido\GraphQL\Parser\Location;
 
 abstract class AbstractAst implements LocatableInterface
 {
 
-    private Location $location;
-
-    public function __construct(Location $location)
+    public function __construct(private Location $location)
     {
-        $this->location = $location;
     }
 
     public function getLocation()

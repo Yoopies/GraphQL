@@ -13,21 +13,21 @@ use Youshido\GraphQL\Type\Enum\AbstractEnumType;
 class DirectiveLocationType extends AbstractEnumType
 {
 
-    final const QUERY = DirectiveLocation::QUERY;
+    final const string QUERY = DirectiveLocation::QUERY;
 
-    final const MUTATION = DirectiveLocation::MUTATION;
+    final const string MUTATION = DirectiveLocation::MUTATION;
 
-    final const FIELD = DirectiveLocation::FIELD;
+    final const string FIELD = DirectiveLocation::FIELD;
 
-    final const FIELD_DEFINITION = DirectiveLocation::FIELD_DEFINITION;
+    final const string FIELD_DEFINITION = DirectiveLocation::FIELD_DEFINITION;
 
-    final const FRAGMENT_DEFINITION = DirectiveLocation::FRAGMENT_DEFINITION;
+    final const string FRAGMENT_DEFINITION = DirectiveLocation::FRAGMENT_DEFINITION;
 
-    final const FRAGMENT_SPREAD = DirectiveLocation::FRAGMENT_SPREAD;
+    final const string FRAGMENT_SPREAD = DirectiveLocation::FRAGMENT_SPREAD;
 
-    final const INLINE_FRAGMENT = DirectiveLocation::INLINE_FRAGMENT;
+    final const string INLINE_FRAGMENT = DirectiveLocation::INLINE_FRAGMENT;
 
-    final const ENUM_VALUE = DirectiveLocation::ENUM_VALUE;
+    final const string ENUM_VALUE = DirectiveLocation::ENUM_VALUE;
 
     public function getName(): string
     {

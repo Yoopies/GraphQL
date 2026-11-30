@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Parser\Ast;
 
-
 use Youshido\GraphQL\Parser\Ast\Interfaces\FragmentInterface;
 use Youshido\GraphQL\Parser\Location;
 
@@ -15,23 +14,14 @@ class TypedFragmentReference extends AbstractAst implements FragmentInterface
 {
     use AstDirectivesTrait;
 
-    /** @var Field[]|Query[] */
-    protected array $fields;
-
-    /** @var string */
-    protected $typeName;
-
     /**
      * @param string $typeName
      * @param Field[]|Query[] $fields
      * @param Directive[] $directives
      */
-    public function __construct($typeName, array $fields, array $directives, Location $location)
+    public function __construct(protected $typeName, protected array $fields, array $directives, Location $location)
     {
         parent::__construct($location);
-
-        $this->typeName = $typeName;
-        $this->fields = $fields;
         $this->setDirectives($directives);
     }
 

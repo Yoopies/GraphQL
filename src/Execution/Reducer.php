@@ -7,7 +7,6 @@
 
 namespace Youshido\GraphQL\Execution;
 
-
 use Generator;
 use Youshido\GraphQL\Execution\Context\ExecutionContextInterface;
 use Youshido\GraphQL\Execution\Visitor\AbstractQueryVisitor;
@@ -66,7 +65,7 @@ class Reducer
                 $queryCost = 0;
                 while ($results) {
                     // initial values come from advancing the generator via ->current, subsequent values come from ->send()
-                    list($queryField, $astField, $childCost) = $results;
+                    [$queryField, $astField, $childCost] = $results;
 
                     /**
                      * @var Query|FieldAst $queryField

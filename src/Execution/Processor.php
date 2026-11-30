@@ -49,7 +49,7 @@ use Youshido\GraphQL\Validator\ResolveValidator\ResolveValidatorInterface;
 class Processor
 {
 
-    final const TYPE_NAME_QUERY = '__typename';
+    final const string TYPE_NAME_QUERY = '__typename';
 
     protected ExecutionContextInterface $executionContext;
 
@@ -337,7 +337,6 @@ class Processor
         return $requestValue;
     }
 
-
     /**
      * @param $resolvedValue
      * @throws ResolveException
@@ -403,10 +402,9 @@ class Processor
     protected function deferredResolve($resolvedValue, FieldInterface $field, callable $callback): mixed
     {
         if ($resolvedValue instanceof DeferredResolverInterface) {
-            $deferredResult = new DeferredResult($resolvedValue, function ($resolvedValue) use ($field, $callback) {
+            $deferredResult = new DeferredResult($resolvedValue, 
                 // Allow nested deferred resolvers.
-                return $this->deferredResolve($resolvedValue, $field, $callback);
-            });
+                fn ($resolvedValue) => $this->deferredResolve($resolvedValue, $field, $callback));
 
             // Whenever we stumble upon a deferred resolver, add it to the queue
             // to be resolved later.
@@ -476,9 +474,7 @@ class Processor
             $result = [];
             foreach ($resolvedValue as $resolvedValueItem) {
                 try {
-                    $fakeField->getConfig()->set('resolve', static function () use ($resolvedValueItem) {
-                        return $resolvedValueItem;
-                    });
+                    $fakeField->getConfig()->set('resolve', static fn () => $resolvedValueItem);
 
                     $value = match ($itemType->getNullableType()->getKind()) {
                         TypeMap::KIND_ENUM, TypeMap::KIND_SCALAR => $this->resolveScalar($fakeField, $fakeAst, $resolvedValueItem),
@@ -581,7 +577,7 @@ class Processor
         $parser = new Parser();
         $request = new Request($parser->parse($payload), $variables);
 
-        (new RequestValidator())->validate($request);
+        new RequestValidator()->validate($request);
 
         $this->executionContext->setRequest($request);
     }

@@ -7,23 +7,22 @@
 
 namespace Youshido\GraphQL\Directive;
 
-
 class DirectiveLocation
 {
 
-    final const QUERY = 'QUERY';
+    final const string QUERY = 'QUERY';
 
-    final const MUTATION = 'MUTATION';
+    final const string MUTATION = 'MUTATION';
 
-    final const FIELD = 'FIELD';
+    final const string FIELD = 'FIELD';
 
-    final const FIELD_DEFINITION = 'FIELD_DEFINITION';
+    final const string FIELD_DEFINITION = 'FIELD_DEFINITION';
 
-    final const FRAGMENT_DEFINITION = 'FRAGMENT_DEFINITION';
+    final const string FRAGMENT_DEFINITION = 'FRAGMENT_DEFINITION';
 
-    final const FRAGMENT_SPREAD = 'FRAGMENT_SPREAD';
+    final const string FRAGMENT_SPREAD = 'FRAGMENT_SPREAD';
 
-    final const INLINE_FRAGMENT = 'INLINE_FRAGMENT';
+    final const string INLINE_FRAGMENT = 'INLINE_FRAGMENT';
 
-    final const ENUM_VALUE = 'ENUM_VALUE';
+    final const string ENUM_VALUE = 'ENUM_VALUE';
 }

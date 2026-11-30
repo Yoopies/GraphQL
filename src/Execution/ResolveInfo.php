@@ -16,13 +16,6 @@ use Youshido\GraphQL\Type\AbstractType;
 
 class ResolveInfo
 {
-    protected FieldInterface $field;
-
-    /** @var Field[] */
-    protected array $fieldASTList;
-
-    protected ExecutionContextInterface $executionContext;
-
     /**
      * This property is to be used for DI in various scenario
      * Added to original class to keep backward compatibility
@@ -32,11 +25,12 @@ class ResolveInfo
      */
     protected $container;
 
-    public function __construct(FieldInterface $field, array $fieldASTList, ExecutionContextInterface $executionContext)
-    {
-        $this->field = $field;
-        $this->fieldASTList = $fieldASTList;
-        $this->executionContext = $executionContext;
+    public function __construct(
+        protected FieldInterface $field,
+        /** @var Field[] */
+        protected array $fieldASTList,
+        protected ExecutionContextInterface $executionContext
+    ) {
     }
 
     public function getExecutionContext(): ExecutionContextInterface
@@ -56,15 +50,7 @@ class ResolveInfo
      */
     public function getFieldAST($fieldName)
     {
-        $field = null;
-        foreach ($this->getFieldASTList() as $fieldAST) {
-            if ($fieldAST->getName() === $fieldName) {
-                $field = $fieldAST;
-                break;
-            }
-        }
-
-        return $field;
+        return array_find($this->getFieldASTList(), fn ($fieldAST) => $fieldAST->getName() === $fieldName);
     }
 
     /**
@@ -104,6 +90,5 @@ class ResolveInfo
 
         return $this;
     }
-
 
 }

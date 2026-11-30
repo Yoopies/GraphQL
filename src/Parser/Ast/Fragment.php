@@ -7,20 +7,12 @@
 
 namespace Youshido\GraphQL\Parser\Ast;
 
-
 use Youshido\GraphQL\Parser\Location;
 
 class Fragment extends AbstractAst
 {
 
     use AstDirectivesTrait;
-
-    protected $name;
-
-    protected $model;
-
-    /** @var Field[]|Query[] */
-    protected array $fields;
 
     private bool $used = false;
 
@@ -29,13 +21,9 @@ class Fragment extends AbstractAst
      * @param string $model
      * @param Field[]|Query[] $fields
      */
-    public function __construct($name, $model, array $directives, array $fields, Location $location)
+    public function __construct(protected $name, protected $model, array $directives, protected array $fields, Location $location)
     {
         parent::__construct($location);
-
-        $this->name = $name;
-        $this->model = $model;
-        $this->fields = $fields;
         $this->setDirectives($directives);
     }
 
